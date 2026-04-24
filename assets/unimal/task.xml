@@ -1,0 +1,18 @@
+<mujoco model="Walker Locomotion">
+  <include file="ant.xml" />
+
+  <sensor>
+    <jointpos name="limby/0" joint="limby/0"/>
+    <jointpos name="limbz/0" joint="limbz/0"/>
+    <jointpos name="limby/1" joint="limby/1"/>
+    <jointpos name="limbz/1" joint="limbz/1"/>
+    <jointpos name="limby/2" joint="limby/2"/>
+    <jointpos name="limbz/2" joint="limbz/2"/>
+    <jointpos name="limby/3" joint="limby/3"/>
+    <jointpos name="limbz/3" joint="limbz/3"/>
+    <subtreecom    name="torso_subtreecom" body="torso/0"/>
+    <subtreelinvel name="torso_subtreelinvel" body="torso/0"/>
+    <framexaxis    name="torso_xaxis" objtype="xbody" objname="torso/0"/>
+    <framepos      name="torso_pos" objtype="xbody" objname="torso/0"/>
+  </sensor>
+</mujoco>

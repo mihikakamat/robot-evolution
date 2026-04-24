@@ -1,0 +1,147 @@
+<mujoco>
+  <default>
+    <!-- Define motor defaults -->
+    <motor ctrlrange="-1 1" ctrllimited="true"/>
+    <!-- Define joint defaults -->
+    <default class="normal_joint">
+      <joint type="hinge" damping="1" stiffness="1" armature="1" limited="true" range="-120 120" solimplimit="0 0.99 0.01"/>
+    </default>
+    <default class="walker_joint">
+      <joint type="hinge" damping="0.2" stiffness="1" armature=".01" limited="true" range="-120 120" solimplimit="0 0.99 0.01"/>
+    </default>
+    <default class="stiff_joint">
+      <joint type="hinge" damping="5" stiffness="10" armature=".01" limited="true" solimplimit="0 0.99 0.01"/>
+    </default>
+    <default class="free">
+      <joint limited="false" damping="0" armature="0" stiffness="0"/>
+    </default>
+    <default class="growth_site">
+      <site size="1e-6 1e-6 1e-6"/>
+    </default>
+    <default class="torso_growth_site">
+      <site size="1e-6 1e-6 1e-6"/>
+    </default>
+    <default class="mirror_growth_site">
+      <site size="1e-6 1e-6 1e-6"/>
+    </default>
+    <default class="btm_pos_site">
+      <site size="1e-6 1e-6 1e-6"/>
+    </default>
+    <default class="box_face_site">
+      <site size="1e-6 1e-6 1e-6"/>
+    </default>
+    <default class="imu_vel">
+      <site type="box" size="0.05" rgba="1 0 0 0"/>
+    </default>
+    <default class="touch_site">
+      <site group="3" rgba="0 0 1 .3"/>
+    </default>
+    <default class="food_site">
+      <site material="food" size="0.15"/>
+    </default>
+    <!-- Define geom defaults -->
+    <geom type="capsule" condim="3" friction="0.7 0.1 0.1" material="self"/>
+  </default>
+  <worldbody>
+    <light diffuse="1 1 1" directional="true" exponent="1" pos="0 0 8" specular="0.1 0.1 0.1" dir="0 0 -1"/>
+    <geom name="floor" type="plane" pos="0 0 0" size="50 50 1" material="grid"/>
+    <body name="torso/0" pos="0 0 0.3">
+      <joint name="root" pos="0 0 0" type="free" class="free"/>
+      <site name="root" class="imu_vel"/>
+      <geom name="torso/0" type="sphere" size="0.22"/>
+      <camera name="side" pos="0 -7 2" xyaxes="1 0 0 0 1 2" mode="trackcom"/>
+      <site name="torso/0" pos="0 0 0" class="growth_site"/>
+      <site name="torso/horizontal/0" pos="-0.22 0 0" class="torso_growth_site"/>
+      <site name="torso/btm_pos/0" pos="0 0 -0.22" class="btm_pos_site"/>
+      <body name="limb/0" pos="0.0 0.0 0.0">
+        <joint name="limby/0" type="hinge" class="normal_joint" range="-90 90" pos="-0.16 0.16 0.0" axis="0 -1 0"/>
+        <joint name="limbz/0" type="hinge" class="normal_joint" range="-90 90" pos="-0.16 0.16 0.0" axis="0 0 -1"/>
+        <geom name="limb/0" type="capsule" fromto="-0.23 0.23 0.0 -0.65 0.65 0.0" size="0.1"/>
+        <site name="limb/mid/0" pos="-0.44 0.44 0.0" class="mirror_growth_site"/>
+        <site name="limb/btm/0" pos="-0.65 0.65 0.0" class="mirror_growth_site"/>
+        <site name="limb/btm_pos/0" pos="-0.65 0.65 0.0" class="btm_pos_site"/>
+      </body>
+      <body name="limb/1" pos="0.0 0.0 0.0">
+        <joint name="limby/1" type="hinge" class="normal_joint" range="-90 90" pos="-0.16 -0.16 0.0" axis="0 -1 0"/>
+        <joint name="limbz/1" type="hinge" class="normal_joint" range="-90 90" pos="-0.16 -0.16 0.0" axis="0 0 -1"/>
+        <geom name="limb/1" type="capsule" fromto="-0.23 -0.23 0.0 -0.65 -0.65 0.0" size="0.1"/>
+        <site name="limb/mid/1" pos="-0.44 -0.44 0.0" class="mirror_growth_site"/>
+        <site name="limb/btm/1" pos="-0.65 -0.65 0.0" class="mirror_growth_site"/>
+        <site name="limb/btm_pos/1" pos="-0.65 -0.65 0.0" class="btm_pos_site"/>
+      </body>
+      <body name="limb/2" pos="0.0 0.0 0.0">
+        <joint name="limby/2" type="hinge" class="normal_joint" range="-90 90" pos="0.16 0.16 0.0" axis="0 -1 0"/>
+        <joint name="limbz/2" type="hinge" class="normal_joint" range="-90 90" pos="0.16 0.16 0.0" axis="0 0 -1"/>
+        <geom name="limb/2" type="capsule" fromto="0.23 0.23 0.0 0.65 0.65 0.0" size="0.1"/>
+        <site name="limb/mid/2" pos="0.44 0.44 0.0" class="mirror_growth_site"/>
+        <site name="limb/btm/2" pos="0.65 0.65 0.0" class="mirror_growth_site"/>
+        <site name="limb/btm_pos/2" pos="0.65 0.65 0.0" class="btm_pos_site"/>
+      </body>
+      <body name="limb/3" pos="0.0 0.0 0.0">
+        <joint name="limby/3" type="hinge" class="normal_joint" range="-90 90" pos="0.16 -0.16 0.0" axis="0 -1 0"/>
+        <joint name="limbz/3" type="hinge" class="normal_joint" range="-90 90" pos="0.16 -0.16 0.0" axis="0 0 -1"/>
+        <geom name="limb/3" type="capsule" fromto="0.23 -0.23 0.0 0.65 -0.65 0.0" size="0.1"/>
+        <site name="limb/mid/3" pos="0.44 -0.44 0.0" class="mirror_growth_site"/>
+        <site name="limb/btm/3" pos="0.65 -0.65 0.0" class="mirror_growth_site"/>
+        <site name="limb/btm_pos/3" pos="0.65 -0.65 0.0" class="btm_pos_site"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor joint="limby/0" gear="200" name="limby/0"/>
+    <motor joint="limbz/0" gear="200" name="limbz/0"/>
+    <motor joint="limby/1" gear="200" name="limby/1"/>
+    <motor joint="limbz/1" gear="200" name="limbz/1"/>
+    <motor joint="limby/2" gear="200" name="limby/2"/>
+    <motor joint="limbz/2" gear="200" name="limbz/2"/>
+    <motor joint="limby/3" gear="200" name="limby/3"/>
+    <motor joint="limbz/3" gear="200" name="limbz/3"/>
+  </actuator>
+  <asset>
+    <material name="grid" texture="grid" texrepeat="1 1" texuniform="true" reflectance="0.1"/>
+    <material name="hfield" texture="hfield" texrepeat="1 1" texuniform="true" reflectance="0.1"/>
+    <material name="wall" texture="wall" texrepeat="1 1" texuniform="true" reflectance=".5"/>
+    <material name="platform" texture="platform" texrepeat="1 1" texuniform="true" reflectance=".5"/>
+    <material name="boundary" texture="boundary" texrepeat="1 1" texuniform="true" reflectance=".5"/>
+    <material name="jump" texture="jump" texrepeat="1 1" texuniform="true" reflectance=".5"/>
+    <material name="goal" rgba="1 0 0 1"/>
+    <material name="food" rgba="0 0 1 1" emission="1"/>
+    <material name="init_position" rgba="0 1 0 0.7"/>
+    <!-- // Defer to template.xml not to common.xml from mujoco env -->
+    <material name="self" rgba=".7 .5 .3 1"/>
+    <material name="self_invisible" rgba=".7 .5 .3 0"/>
+    <material name="self_default" rgba=".7 .5 .3 1"/>
+    <material name="self_highlight" rgba="0 .5 .3 1"/>
+    <material name="effector" rgba=".7 .4 .2 1"/>
+    <material name="effector_default" rgba=".7 .4 .2 1"/>
+    <material name="effector_highlight" rgba="0 .5 .3 1"/>
+    <material name="decoration" rgba=".3 .5 .7 1"/>
+    <material name="eye" rgba="0 .2 1 1"/>
+    <material name="target" rgba=".6 .3 .3 1"/>
+    <material name="target_default" rgba=".6 .3 .3 1"/>
+    <material name="target_highlight" rgba=".6 .3 .3 .4"/>
+    <material name="site" rgba=".5 .5 .5 .3"/>
+    <material name="ball" texture="ball"/>
+  </asset>
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.4 0.4 0.4" rgb2="0.4 0.4 0.4" width="300" height="300" mark="edge" markrgb="0.2 0.2 0.2"/>
+    <texture name="hfield" type="2d" builtin="checker" rgb1="0.4 0.4 0.4" rgb2="0.4 0.4 0.4" width="300" height="300" mark="edge" markrgb="0.2 0.2 0.2"/>
+    <texture name="wall" type="2d" builtin="flat" rgb1="0.9 0.7 0" rgb2="0.9 0.7 0" width="300" height="300"/>
+    <texture name="platform" type="2d" builtin="flat" rgb1="0.3 0 0.8" rgb2="0.3 0 0.8" width="300" height="300"/>
+    <texture name="boundary" type="2d" builtin="flat" rgb1="0.3 0.3 0.3" rgb2="0.3 0.3 0.3" width="300" height="300"/>
+    <texture name="jump" type="2d" builtin="flat" rgb1="0.3 0.3 0.3" rgb2="0.3 0.3 0.3" width="300" height="300"/>
+    <texture name="skybox" type="skybox" builtin="gradient" rgb1="1 1 1" rgb2="0.6 0.6 0.6" width="800" height="800"/>
+    <texture name="ball" builtin="checker" mark="cross" width="151" height="151" rgb1="0.1 0.1 0.1" rgb2="0.9 0.9 0.9" markrgb="1 1 1"/>
+  </asset>
+  <visual>
+    <headlight ambient="0.6 0.6 0.6" diffuse="0.3 0.3 0.3" specular="0 0 0"/>
+    <map znear=".01" shadowclip="0.5"/>
+    <quality shadowsize="16384"/>
+  </visual>
+
+  <sensor>
+    <accelerometer name="torso_accel"    site="root"/>
+    <gyro name="torso_gyro"              site="root"/>
+    <velocimeter name="torso_vel"        site="root"/>
+  </sensor>
+</mujoco>

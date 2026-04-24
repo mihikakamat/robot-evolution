@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asi"
+version = "0.1.0"
+description = "A MuJoCo-based predictive sampling planner for robotics tasks"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "attrs",
+    "mujoco>=3.3.7",
+    "jinja2",
+    "lxml",
+    "numpy",
+    "tqdm",
+    "tyro",
+    "einops",
+    "networkx",
+    "scipy",
+    "rich",
+    "rsl-rl-lib>=3.3.0,<4.0.0",
+    "pandas",
+    "seaborn",
+    "matplotlib",
+    "tensorboard",
+    "torch",
+    "warp-lang",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "black",
+    "isort",
+    "mypy",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["asi*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.isort]
+profile = "black"
+line_length = 100

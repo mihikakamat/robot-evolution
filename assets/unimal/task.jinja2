@@ -1,0 +1,23 @@
+<mujoco model="Walker Locomotion">
+  <include file="{{ model_path }}" />
+  <asset>
+    {% if terrain != "flat" %}
+    <hfield name="terrain" nrow="250" ncol="250" size="25 25 2 0.1"/>
+    {% endif %}
+  </asset>
+  <worldbody>
+    {% if terrain != "flat" %}
+    <!-- <geom type="hfield" hfield="terrain" pos="0 0 0.001" rgba="0.7 0.7 0.85 1"/> -->
+    <geom type="hfield" hfield="terrain" pos="0 0 0.001" rgba="0.4 0.4 0.4 1"/>
+    {% endif %}
+  </worldbody>
+  <sensor>
+    {%- for joint in joints %}
+    <jointpos name="{{ joint }}" joint="{{ joint }}"/>
+    {%- endfor %}
+    <subtreecom    name="torso_subtreecom" body="{{ torso_name }}"/>
+    <subtreelinvel name="torso_subtreelinvel" body="{{ torso_name }}"/>
+    <framexaxis    name="torso_xaxis" objtype="xbody" objname="{{ torso_name }}"/>
+    <framepos      name="torso_pos" objtype="xbody" objname="{{ torso_name }}"/>
+  </sensor>
+</mujoco>
